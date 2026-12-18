@@ -28,13 +28,32 @@ const emit = defineEmits<{
   <div class="container">
     <p v-if="loading">Chargement en cours...</p>
     <p v-else-if="error" role="alert">it's broken</p>
-    <ul v-else class="list-group">
-      <li class="list-group-item active">Liste des régions</li>
-      <li v-for="region in refRegions" :key="region.code" class="list-group-item">
-        <a href="#" @click.prevent="emit('region-selected', region)">
-          {{ region.nom }} ({{ region.code }})
-        </a>
-      </li>
-    </ul>
+    <div v-else class="table-responsive">
+      <table class="table table-striped table-hover table-sm align-middle caption-top">
+        <caption class="bg-primary text-white px-2">
+          Liste des régions
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Nom</th>
+            <th scope="col">Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="region in refRegions" :key="region.code">
+            <td>
+              <button
+                type="button"
+                class="btn btn-link p-0 text-start"
+                @click="emit('region-selected', region)"
+              >
+                {{ region.nom }}
+              </button>
+            </td>
+            <td>{{ region.code }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>

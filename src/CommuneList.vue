@@ -37,18 +37,29 @@ watch(
   <div class="container">
     <p v-if="loading">Chargement en cours...</p>
     <p v-else-if="error" role="alert">it's broken</p>
-    <ul v-else class="list-group">
-      <li class="list-group-item active">
-        Liste des communes <span v-if="departement">: {{ departement.nom }}</span>
-      </li>
-      <li v-for="commune in refCommunes" :key="commune.code" class="list-group-item">
-        {{ commune.nom }} ({{ commune.code }}) - Population: {{ commune.population }}
-        <ul class="list-group" v-if="commune.codesPostaux.length > 0">
-          <li class="list-group-item" v-for="codePostal in commune.codesPostaux" :key="codePostal">
-            {{ codePostal }}
-          </li>
-        </ul>
-      </li>
-    </ul>
+    <div v-else class="table-responsive">
+      <table class="table table-striped table-hover table-sm align-middle caption-top">
+        <caption class="bg-primary text-white px-2">
+          Liste des communes
+          <span v-if="departement">: {{ departement.nom }}</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Nom</th>
+            <th scope="col">Code</th>
+            <th scope="col">Population</th>
+            <th scope="col">Codes postaux</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="commune in refCommunes" :key="commune.code">
+            <td>{{ commune.nom }}</td>
+            <td>{{ commune.code }}</td>
+            <td>{{ commune.population }}</td>
+            <td>{{ commune.codesPostaux.join(', ') }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>

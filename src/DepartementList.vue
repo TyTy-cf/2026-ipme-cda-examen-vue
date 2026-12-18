@@ -35,22 +35,39 @@ watch(
 const emit = defineEmits<{
   (e: 'departement-selected', departement: IDepartement): void
 }>()
-
 </script>
 
 <template>
   <div class="container">
     <p v-if="loading">Chargement en cours...</p>
     <p v-else-if="error" role="alert">it's broken</p>
-    <ul v-else class="list-group">
-      <li class="list-group-item active">
-        Liste des départements <span v-if="region">de la région {{ region.nom }}</span>
-      </li>
-      <li v-for="departement in refDepartement" :key="departement.code" class="list-group-item">
-        <a href="#" @click.prevent="emit('departement-selected', departement)">
-          {{ departement.nom }} ({{ departement.code }})
-        </a>
-      </li>
-    </ul>
+    <div v-else class="table-responsive">
+      <table class="table table-striped table-hover table-sm align-middle caption-top">
+        <caption class="bg-primary text-white px-2">
+          Liste des départements
+          <span v-if="region">de la région {{ region.nom }}</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Nom</th>
+            <th scope="col">Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="departement in refDepartement" :key="departement.code">
+            <td>
+              <button
+                type="button"
+                class="btn btn-link p-0 text-start"
+                @click="emit('departement-selected', departement)"
+              >
+                {{ departement.nom }}
+              </button>
+            </td>
+            <td>{{ departement.code }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
