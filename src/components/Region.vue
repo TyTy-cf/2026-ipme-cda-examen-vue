@@ -9,7 +9,7 @@ export default defineComponent({
   data() {
     return {
       regions: null as IRegion[] | null,
-      regionAsked:null as string |null,
+      regionAsked: null as string | null,
     }
   },
   created(): void {
@@ -17,8 +17,7 @@ export default defineComponent({
   },
   methods: {
     getRegion(): void {
-      fetchUrl<IRegion[]>('https://geo.api.gouv.fr/regions')
-        .then((res) => {
+      fetchUrl<IRegion[]>('https://geo.api.gouv.fr/regions').then((res) => {
         this.regions = res
       })
     },
@@ -32,26 +31,24 @@ export default defineComponent({
 
 <template>
   <h2>Composant Regions:</h2>
-  <h3 v-if="!regions">Load</h3>
-  <ul>
+  <h3 v-if="!regions">Chargement...</h3>
+  <ul v-else>
     <li v-for="item in regions" :key="item.code">
-      <button @click="getDepartement(item.code)">
+      <button class="region__btn" @click="getDepartement(item.code)">
         <p>Region: {{ item.nom }}</p>
         <p>Code de region : {{ item.code }}</p>
       </button>
     </li>
-    <li>
-
-    </li>
   </ul>
 </template>
 
-<style scoped>
-li {
-  list-style-type: none;
-}
-li {
-  display: flex;
-  gap: 1rem;
+<style >
+.region__btn{
+  padding: 1rem;
+  border-radius: 5px;
+  background-color: lawngreen;
+  color: red;
+  width: 100%;
+
 }
 </style>

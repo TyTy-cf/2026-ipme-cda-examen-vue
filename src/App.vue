@@ -3,7 +3,9 @@ import Home from '@/components/Home.vue'
 </script>
 
 <template>
-  <Home />
+  <div class="container">
+    <Home />
+  </div>
 </template>
 
 <style scoped></style>
