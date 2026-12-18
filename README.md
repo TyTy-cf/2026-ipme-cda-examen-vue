@@ -108,7 +108,7 @@ Exemples de réponses (tronquées) :
 
 - Créer un dossier `src/interfaces/`
   - Écrire une interface `IRegion`
-  - Écrire une interface `IDepartement`
+  - Écrire une interface `IDepartment`
   - Écrire une interface `ICommune`
 - Aucune propriété ne doit être typée `any`
 
