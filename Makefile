@@ -1,5 +1,8 @@
 DOCKER_COMPOSE ?= docker compose
 DOCKER_USER ?= "$(shell id -u):$(shell id -g)"
+export USER_ID ?= $(shell id -u)
+export GROUP_ID ?= $(shell id -g)
+
 
 up:
 	@docker compose up -d
