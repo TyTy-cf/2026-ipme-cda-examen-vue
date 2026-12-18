@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { ref, defineProps, watch } from 'vue'
+import { ref, watch } from 'vue'
 import type { ICommune } from './interfaces/ICommune'
 import { fetchUrl } from './services/utils'
+import type { IDepartement } from './interfaces/IDepartement'
 
 const props = defineProps<{
   selectedCommunesUrl: string
-  departementCode: string
+  departement: IDepartement | null
 }>()
 
 const error = ref(false)
@@ -38,7 +39,7 @@ watch(
     <p v-else-if="error" role="alert">it's broken</p>
     <ul v-else class="list-group">
       <li class="list-group-item active">
-        Liste des communes <span v-if="departementCode">du département {{ departementCode }}</span>
+        Liste des communes <span v-if="departement">: {{ departement.nom }}</span>
       </li>
       <li v-for="commune in refCommunes" :key="commune.code" class="list-group-item">
         {{ commune.nom }} ({{ commune.code }}) - Population: {{ commune.population }}

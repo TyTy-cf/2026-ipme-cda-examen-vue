@@ -4,28 +4,40 @@ import RegionList from './RegionList.vue'
 import DepartementList from './DepartementList.vue'
 import Navigation from './Navigation.vue'
 import CommuneList from './CommuneList.vue'
+import type { IRegion } from './interfaces/IRegion'
+import type { IDepartement } from './interfaces/IDepartement'
 
 const showAllDepartements = ref(false)
-const selectedRegion = ref('')
-const selecteDepartemnt = ref('')
+const selectedRegion = ref<IRegion | null>(null)
+const selectedDepartement = ref<IDepartement | null>(null)
 
 const departementUrl = computed(() => {
   if (showAllDepartements.value) return 'https://geo.api.gouv.fr/departements'
   if (selectedRegion.value) {
-    return `https://geo.api.gouv.fr/regions/${selectedRegion.value}/departements`
+    return `https://geo.api.gouv.fr/regions/${selectedRegion.value.code}/departements`
   }
   return ''
 })
 
 const communesUrl = computed(() => {
-  if (selecteDepartemnt.value) {
-    return `https://geo.api.gouv.fr/departements/${selecteDepartemnt.value}/communes`
+  if (selectedDepartement.value) {
+    return `https://geo.api.gouv.fr/departements/${selectedDepartement.value.code}/communes`
   }
   return ''
 })
 
+function selectRegion(region: IRegion) {
+  selectedRegion.value = region
+  selectedDepartement.value = null
+}
+
+function selectDepartement(departement: IDepartement) {
+  selectedDepartement.value = departement
+}
+
 function switchList(allDepartements: boolean) {
-  selectedRegion.value = ''
+  selectedRegion.value = null
+  selectedDepartement.value = null
   showAllDepartements.value = allDepartements
 }
 </script>
@@ -33,26 +45,25 @@ function switchList(allDepartements: boolean) {
 <template>
   <div class="container">
     <Navigation
-      @navigate="switchList($event === 'regions')"
+      @navigate="switchList($event === 'departements')"
       :selected-list="showAllDepartements ? 'departements' : 'regions'"
     />
     <div class="row">
-      <RegionList
-        v-if="!showAllDepartements"
-        @region-selected="selectedRegion = $event"
-        class="col-md-4"
-      />
+      <RegionList 
+        v-if="!showAllDepartements" 
+        @region-selected="selectRegion" 
+        class="col-md-4" />
       <DepartementList
         v-if="departementUrl"
         :selected-departement-url="departementUrl"
-        :region-code="selectedRegion"
-        @departement-selected="selecteDepartemnt = $event"
+        :region="selectedRegion"
+        @departement-selected="selectDepartement"
         class="col-md-4"
       />
       <CommuneList
         v-if="communesUrl"
         :selected-communes-url="communesUrl"
-        :departement-code="selecteDepartemnt"
+        :departement="selectedDepartement"
         class="col-md-4"
       />
     </div>

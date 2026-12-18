@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { ref, defineEmits } from 'vue'
+import { ref } from 'vue'
 import type { IRegion } from './interfaces/IRegion'
 import { fetchUrl } from './services/utils'
 
 const refRegions = ref<IRegion[]>([])
-const refSelectedRegion = ref<string | null>(null)
 
 const error = ref(false)
 const loading = ref(true)
@@ -21,13 +20,8 @@ fetchUrl<IRegion[]>('https://geo.api.gouv.fr/regions')
   })
 
 const emit = defineEmits<{
-  (e: 'region-selected', regionCode: string): void
+  (e: 'region-selected', region: IRegion): void
 }>()
-
-function selectRegion(regionCode: string) {
-  refSelectedRegion.value = regionCode
-  emit('region-selected', regionCode)
-}
 </script>
 
 <template>
@@ -37,7 +31,7 @@ function selectRegion(regionCode: string) {
     <ul v-else class="list-group">
       <li class="list-group-item active">Liste des régions</li>
       <li v-for="region in refRegions" :key="region.code" class="list-group-item">
-        <a href="#" @click.prevent="selectRegion(region.code)">
+        <a href="#" @click.prevent="emit('region-selected', region)">
           {{ region.nom }} ({{ region.code }})
         </a>
       </li>
