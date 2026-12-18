@@ -47,13 +47,15 @@ const emit = defineEmits<{
             <td>
               <button
                 type="button"
-                class="btn btn-link p-0 text-start"
+                class="btn btn-link p-0 text-start fw-medium link-offset-2 link-underline link-underline-opacity-0 link-underline-opacity-100-hover"
                 @click="emit('region-selected', region)"
               >
                 {{ region.nom }}
               </button>
             </td>
-            <td class="text-center"><span class="badge bg-secondary">{{ region.code }}</span></td>
+            <td class="text-center">
+              <span class="badge bg-dark fw-bold">{{ region.code }}</span>
+            </td>
           </tr>
         </tbody>
       </table>
