@@ -1,9 +1,18 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+import Region from "@/Region.vue";
+import Departement from "@/Departement.vue";
+
+</script>
 
 <template>
+
   <h1>Géo API</h1>
-  <p>
-  </p>
+
+<Region></Region>
+
+  <departement></departement>
+
 </template>
 
 <style scoped></style>
