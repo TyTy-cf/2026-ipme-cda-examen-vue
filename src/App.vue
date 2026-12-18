@@ -43,17 +43,24 @@ function switchList(allDepartements: boolean) {
 </script>
 
 <template>
-  <div class="container">
-    <Navigation
-      @navigate="switchList($event === 'departements')"
-      :selected-list="showAllDepartements ? 'departements' : 'regions'"
-    />
+  <header class="py-5 ps-4 w-1 bg-dark text-white">
+    <div class="row d-flex align-items-end justify-content-around px-5">
+      <div class="col-8">
+        <h1>Territoires de France</h1>
+        <p class="lead">Sélectionnez une région pour afficher ses départements et communes.</p>
+      </div>
+      <div class="col-4 d-flex align-items-end justify-content-end">
+        <Navigation
+          @navigate="switchList($event === 'departements')"
+          :selected-list="showAllDepartements ? 'departements' : 'regions'"
+        />
+      </div>
+    </div>
+  </header>
+
+  <div class="container py-5">
     <div class="row">
-      <RegionList 
-        v-if="!showAllDepartements" 
-        @region-selected="selectRegion" 
-        class="col-md-4" 
-      />
+      <RegionList v-if="!showAllDepartements" @region-selected="selectRegion" class="col-md-4" />
       <DepartementList
         v-if="departementUrl"
         :selected-departement-url="departementUrl"

@@ -26,11 +26,14 @@ const emit = defineEmits<{
 
 <template>
   <div class="container">
-    <p v-if="loading">Chargement en cours...</p>
+    <p v-if="loading" role="status" class="p-4 mb-0 text-body-secondary">
+      <span class="spinner-border spinner-border-sm text-primary me-2" aria-hidden="true"></span>
+      Chargement en cours…
+    </p>
     <p v-else-if="error" role="alert">it's broken</p>
     <div v-else class="table-responsive">
       <table class="table table-striped table-hover table-sm align-middle caption-top">
-        <caption class="bg-primary text-white px-2">
+        <caption class="bg-dark text-white px-2">
           Liste des régions
         </caption>
         <thead>
@@ -50,7 +53,7 @@ const emit = defineEmits<{
                 {{ region.nom }}
               </button>
             </td>
-            <td>{{ region.code }}</td>
+            <td> <span class="badge bg-secondary">{{ region.code }}</span></td>
           </tr>
         </tbody>
       </table>
