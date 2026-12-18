@@ -1,11 +1,24 @@
-<script setup lang="ts"></script>
+<script lang="ts">
+import { defineComponent } from 'vue'
+import Departement from '@/Departement.vue';
+import Region from '@/Region.vue'
+
+
+export default defineComponent({
+  name: 'app',
+  components: { Region, Departement },
+})
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <h1>Géo API</h1>
+  <Region></Region>
+  <Departement> </Departement>
 </template>
 
-<style scoped></style>
+<style scoped>
+h1 {
+  font-size: medium;
+  color: green;
+}
+</style>
