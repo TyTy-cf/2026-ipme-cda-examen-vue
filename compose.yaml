@@ -2,7 +2,7 @@ services:
   node:
     image: node:24
     working_dir: /home/node/app
-    user: root
+    user: "${USER_ID:?USER_ID}:${GROUP_ID:?USER_ID}"
     volumes:
       - ./:/home/node/app
     stdin_open: true
