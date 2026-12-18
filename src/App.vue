@@ -52,7 +52,8 @@ function switchList(allDepartements: boolean) {
       <RegionList 
         v-if="!showAllDepartements" 
         @region-selected="selectRegion" 
-        class="col-md-4" />
+        class="col-md-4" 
+      />
       <DepartementList
         v-if="departementUrl"
         :selected-departement-url="departementUrl"
