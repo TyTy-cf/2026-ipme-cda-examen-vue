@@ -45,10 +45,15 @@ const emit = defineEmits<{
     </p>
     <p v-else-if="error" role="alert">it's broken</p>
     <div v-else class="table-responsive">
-      <table class="table table-striped table-hover align-middle caption-top">
+      <table class="table table-striped table-hover align-middle caption-top border rounded-3">
         <caption class="bg-dark text-white px-2 fw-semibold">
-          Liste des départements
-          <span v-if="region">de la région {{ region.nom }}</span>
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <span>
+              Liste des départements
+              <span v-if="region">de la région {{ region.nom }}</span>
+            </span>
+            <span class="badge bg-white text-dark">{{ refDepartement.length }}</span>
+          </div>
         </caption>
         <thead class="table-light">
           <tr>
@@ -61,7 +66,7 @@ const emit = defineEmits<{
             <td>
               <button
                 type="button"
-                class="btn btn-link p-0 text-start fw-medium link-offset-2 link-underline link-underline-opacity-0 link-underline-opacity-100-hover"
+                class="btn btn-link link-dark p-0 text-start fw-medium link-offset-2 link-underline-dark link-underline-opacity-0 link-underline-opacity-100-hover"
                 @click="emit('departement-selected', departement)"
               >
                 {{ departement.nom }}

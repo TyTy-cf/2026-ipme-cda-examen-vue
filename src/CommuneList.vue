@@ -41,10 +41,15 @@ watch(
     </p>
     <p v-else-if="error" role="alert">it's broken</p>
     <div v-else class="table-responsive">
-      <table class="table table-striped table-hover align-middle caption-top">
+      <table class="table table-striped table-hover align-middle caption-top border rounded-3">
         <caption class="bg-dark text-white px-2 fw-semibold">
-          Liste des communes
-          <span v-if="departement">: {{ departement.nom }}</span>
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <span>
+              Liste des communes
+              <span v-if="departement">: {{ departement.nom }}</span>
+            </span>
+            <span class="badge bg-white text-dark">{{ refCommunes.length }}</span>
+          </div>
         </caption>
         <thead class="table-light">
           <tr>

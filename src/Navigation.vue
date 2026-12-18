@@ -16,8 +16,8 @@ const emit = defineEmits<{
     <button
       :class="{
         btn: true,
-        'btn-success': props.selectedList === 'regions',
-        'btn-outline-success': props.selectedList !== 'regions',
+        'btn-secondary': props.selectedList === 'regions',
+        'btn-outline-light': props.selectedList !== 'regions',
       }"
       type="button"
       @click="emit('navigate', 'regions')"
@@ -27,8 +27,8 @@ const emit = defineEmits<{
     <button
       :class="{
         btn: true,
-        'btn-success': props.selectedList === 'departements',
-        'btn-outline-success': props.selectedList !== 'departements',
+        'btn-secondary': props.selectedList === 'departements',
+        'btn-outline-light': props.selectedList !== 'departements',
       }"
       type="button"
       @click="emit('navigate', 'departements')"
