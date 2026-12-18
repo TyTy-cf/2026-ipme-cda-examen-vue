@@ -10,6 +10,15 @@ Durée : **3 heures**
 
 # 0. Modalités
 
+
+## Installation
+
+- Git clone
+- `make up-build-linux`
+- `make node`
+- Dans le conteneur node faire `npm i`
+- `make serve`
+
 ## Rendu
 
 - Cloner le dépôt Git fourni
