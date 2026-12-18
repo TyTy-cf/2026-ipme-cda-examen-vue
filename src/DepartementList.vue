@@ -45,15 +45,15 @@ const emit = defineEmits<{
     </p>
     <p v-else-if="error" role="alert">it's broken</p>
     <div v-else class="table-responsive">
-      <table class="table table-striped table-hover table-sm align-middle caption-top">
-        <caption class="bg-dark text-white px-2">
+      <table class="table table-striped table-hover align-middle caption-top">
+        <caption class="bg-dark text-white px-2 fw-semibold">
           Liste des départements
           <span v-if="region">de la région {{ region.nom }}</span>
         </caption>
-        <thead>
+        <thead class="table-light">
           <tr>
             <th scope="col">Nom</th>
-            <th scope="col">Code</th>
+            <th scope="col" class="text-center">Code</th>
           </tr>
         </thead>
         <tbody>
@@ -67,7 +67,7 @@ const emit = defineEmits<{
                 {{ departement.nom }}
               </button>
             </td>
-            <td> <span class="badge bg-secondary text-center">{{ departement.code }}</span></td>
+            <td class="text-center"><span class="badge bg-secondary">{{ departement.code }}</span></td>
           </tr>
         </tbody>
       </table>

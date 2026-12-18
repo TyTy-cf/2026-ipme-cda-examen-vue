@@ -41,24 +41,24 @@ watch(
     </p>
     <p v-else-if="error" role="alert">it's broken</p>
     <div v-else class="table-responsive">
-      <table class="table table-striped table-hover table-sm align-middle caption-top">
-        <caption class="bg-dark text-white px-2">
+      <table class="table table-striped table-hover align-middle caption-top">
+        <caption class="bg-dark text-white px-2 fw-semibold">
           Liste des communes
           <span v-if="departement">: {{ departement.nom }}</span>
         </caption>
-        <thead>
+        <thead class="table-light">
           <tr>
             <th scope="col">Nom</th>
-            <th scope="col">Code</th>
-            <th scope="col">Population</th>
+            <th scope="col" class="text-center">Code</th>
+            <th scope="col" class="text-end">Population</th>
             <th scope="col">Codes postaux</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="commune in refCommunes" :key="commune.code">
             <td>{{ commune.nom }}</td>
-            <td>{{ commune.code }}</td>
-            <td>{{ commune.population }}</td>
+            <td class="text-center">{{ commune.code }}</td>
+            <td class="text-end">{{ commune.population }}</td>
             <td>{{ commune.codesPostaux.join(', ') }}</td>
           </tr>
         </tbody>
