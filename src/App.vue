@@ -4,37 +4,30 @@ import Departement from './Departement.vue';
 import Navigation from './Navigation.vue';
 import Region from './Region.vue';
 
-const refSelectedRegion = ref()
-const refSelectedDepartement = ref()
-
+const defautView = ref('regions')
+const departementsUrl = 'https://geo.api.gouv.fr/departements'
 
 function selected(choice: string): void {
-      const url = `https://geo.api.gouv.fr/${choice}`
-      if (choice === 'region') {
-        refSelectedRegion.value = url
-      } else if (choice === 'departement') {
-        refSelectedDepartement.value = url
-      }
+  if (choice === 'regions') {
+    defautView.value = choice
+  } else if (choice === 'departements') {
+    defautView.value = choice
+  }
 }
-
 
 </script>
 
 <template>
-  <h1>Géo API</h1>
+  <h1 class="text-center m-3">Géo API</h1>
 
   <Navigation @navigate="selected"/>
 
-
-  <div v-if="refSelectedDepartement">
-      <Departement :url="refSelectedDepartement" />
-  </div>
-  <div v-if="refSelectedRegion">
-      <Region :url="refSelectedRegion" />
-  </div>
-  
-
-
+<div v-if="defautView === 'regions'" >
+  <Region/>
+</div>
+<div v-else-if="defautView === 'departements'" >
+  <Departement :url="departementsUrl" />
+</div>
   
 </template>
 

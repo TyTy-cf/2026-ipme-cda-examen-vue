@@ -18,8 +18,10 @@ export default defineComponent({
 </script>
 
 <template>
-    
-  <button @click="navigate('region')">Régions</button>
-  <button @click="navigate('departement')">Départements</button>
+
+ <div class="m-2 gap-2 d-flex">
+    <button class="btn btn-primary" @click="navigate('regions')">Régions</button>
+    <button class="btn btn-primary"@click="navigate('departements')">Départements</button>
+ </div>
 
 </template>
