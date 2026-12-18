@@ -24,6 +24,7 @@ fetchUrl<IRegion[]>('https://geo.api.gouv.fr/regions')
     <p>{{ region.code }}</p>
     </div>
   </div>
+  <div v-else>...Chargement</div>
 
 </template>
 
